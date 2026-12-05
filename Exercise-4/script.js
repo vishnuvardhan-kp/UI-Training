@@ -4,6 +4,7 @@ $(document).ready(function () {
         url: "https://www.myjsons.com/v/11025407",
         method: "GET",
         dataType: "json",
+        timeout: 10000,
 
         beforeSend: function() {
             console.log("Data Fetching...");
@@ -52,6 +53,13 @@ $(document).ready(function () {
         console.log("Request failed");
         console.log("Status: ",status);
         console.log("Error: ",error);
+
+        $(".container").html(`
+            <section class="error-message">
+                <h2> Something went wrong. </h2>
+                <p> Unable to load the content. Please try again later.</p>
+            </section>
+        `)
     })
 
     .always(function() {

@@ -5,6 +5,12 @@
     font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
 }
 
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
 .wrapper {
     margin: 0 auto;
     max-width: 1440px;
@@ -14,7 +20,7 @@
 .spinner-overlay {
     position: fixed;
     inset: 0;
-    background-color: #ffffffcc;
+    background-color: #ffffff;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -68,6 +74,7 @@ h1 {
 }
 
 .container {
+    flex:1;
     padding: 1rem 0 ;
     display: flex;
     gap: 1rem;
@@ -164,4 +171,19 @@ footer {
 .chat-icon {
     width: 60%;
     height: 60%;
+}
+
+.error-message {
+    width: 100%;
+    text-align: center;
+    padding: 4rem;
+}
+
+.error-message h2 {
+    margin-bottom: 0.5rem;
+    color: #151919e1;
+}
+
+.error-message p {
+    color: #5d5a5ae3;
 }
