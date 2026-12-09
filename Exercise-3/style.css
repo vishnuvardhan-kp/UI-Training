@@ -195,9 +195,10 @@ input {
     width: 30%;
 }
 
+/* Result Page Button */
 .result-page .input-btn {
     display: block;
-    margin: 1rem auto;
+    margin: auto;
 }
 
 @media (max-width: 768px) {
