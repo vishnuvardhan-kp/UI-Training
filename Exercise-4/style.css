@@ -191,3 +191,15 @@ footer {
 .error-message p {
     color: #5d5a5ae3;
 }
+
+@media (max-width : 768px) {
+    .container {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .left-section, 
+    .image-section {
+        width: 100%;
+    }
+}
