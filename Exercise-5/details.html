@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Card Details</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <!-- Start of header Section -->
+    <header>
+        <div class="header-content">
+            <button type="button" class="back-btn">&larr;</button>
+            <h1>Creative Favourites</h1>
+        </div>
+        <div class="btns-container">
+            <button type="button" class="btn delete-btn">DELETE</button>
+            <button type="button" class="btn edit-btn">EDIT</button>
+        </div>
+    </header>
+    <!-- Start of header Section -->
+
+    <!-- Start of main Section -->
+    <main>
+        <div class="overlay"></div>
+
+        <section class="container">
+
+        </section>
+
+        <!-- Start of Note Panel Section -->
+        <section class="note-panel">
+            <div class="art-title">
+                <div class="title-content">EDIT ART</div>
+                <button type="button" class="close-btn">X</button>
+            </div>
+            <form id="note-form">
+                <!-- <label for="title">Article Title</label> -->
+                <input type="text" id="title" placeholder="Article Title" required/>
+
+                <!-- <label for="url">Add Image URL</label> -->
+                <input type="url" id="url" placeholder="Add Image URL"/>
+
+                <!-- <label for="content">Add Content Here</label> -->
+                <textarea id="content" placeholder="Add Content Here" required></textarea>
+
+                <section class="form-footer">
+                    <div class="color-container"> </div>
+                    <button class="btn edit-add-btn" type="submit"> EDIT </button>
+                </section>
+            </form>
+        </section>
+        <!-- End of Note panel Section -->
+    </main>
+    <!-- End of main Section -->
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script type="module" src="details.js"></script>
+
+</body>
+</html>
