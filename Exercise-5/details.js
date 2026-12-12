@@ -1,4 +1,4 @@
-import {getDate, displayColors} from './common.js';
+import {getDate, displayColors, displayPopUp, setInitalValues} from './common.js';
 
 $(document).ready(function() {
 
@@ -20,7 +20,7 @@ $(document).ready(function() {
             return;
         }
         const container = $(".container");
-        const img = card.url ? `<img src="${card.url}"/>` : "";
+        const img = card.url ? `<img class = "card-img" src="${card.url}"/>` : "";
         
         const content = `
             <div class="card-header">
@@ -43,8 +43,11 @@ $(document).ready(function() {
     
     // Delete the card
     $(".delete-btn").on("click" ,() => {
-        filterCards();
-        resetValues();
+        displayPopUp("Are you sure want to delete this art?", "delete");
+        $(".confirm-delete").on("click", () => {
+            filterCards();
+            resetValues();
+        })
     })
 
     // Display Colors in Note panel
@@ -71,11 +74,7 @@ $(document).ready(function() {
         $("#content").val(`${card.content}`);
         $(".color.selected").removeClass("selected");
         $(`.color[data-color="${card.color}"]`).addClass("selected");
-    }) 
-
-    // Close note panel
-    $(".close-btn, .overlay").on("click", () => {
-        $(".overlay, .note-panel").removeClass("active");
+        setInitalValues();
     })
 
     // Adding the card after editing

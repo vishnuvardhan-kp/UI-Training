@@ -1,4 +1,4 @@
-import {getDate, displayColors} from "./common.js"
+import {getDate, displayColors, displayPopUp, hasChanged, setInitalValues} from "./common.js"
 
 $(document).ready( function(){
 
@@ -9,19 +9,22 @@ $(document).ready( function(){
         $(`.color[data-color="${lastColor}"]`).addClass('selected');
     }
     // Create and add notes
-    $(".new-btn").on("click", function() {
+    $(".new-btn").on("click", () => {
         $(".overlay, .note-panel").addClass("active");
+        setInitalValues();
     })
     
     // Delete the cards
-    $(".delete-btn").on("click", function() {
-        localStorage.removeItem("notes");
-        displayCard();
-    })
-
-    // Close note panel
-    $(".close-btn, .overlay").on("click", function() {
-        $(".overlay, .note-panel").removeClass("active");
+    $(".delete-btn").on("click", () => {
+        const notes = JSON.parse(localStorage.getItem("notes"));
+        if(notes) {
+            displayPopUp("Are you sure want to delete all arts?");
+            $(".pop-up").on("click", ".confirm-delete", () => {
+                $(".overlay, .pop-up").removeClass("active");
+                localStorage.removeItem("notes");
+                displayCard();
+            })
+        }
     })
 
     // Select Color in Note panel

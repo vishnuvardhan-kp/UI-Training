@@ -80,10 +80,11 @@ header {
     padding: 1rem;
 }
 
-.close-btn {
+.close-btn, .popup-close-btn {
     background-color: transparent;
     color: #ffffff;
     border: none;
+    cursor: pointer;
 }
 
 form {
@@ -176,13 +177,14 @@ textarea::placeholder {
 }
 
 .day {
-    padding: 1rem 0;
+    padding: 0.7rem 0;
 }
 
 .content {
     flex: 1;
     padding: 0.5rem 0;
-    overflow: hidden
+    overflow: hidden;
+    text-align: justify;
 }
 
 /* Details Page Styles */
@@ -193,6 +195,7 @@ textarea::placeholder {
 }
 
 .back-btn {
+    background-color: transparent;
     border: none;
     font-size: 1.5rem;
 }
@@ -212,7 +215,8 @@ textarea::placeholder {
 .container {
     display: flex;
     flex-direction: column;
-    margin: 3rem 10rem;
+    margin: 3rem auto;
+    max-width: 650px;
     width: 100%;
 }
 
@@ -227,4 +231,49 @@ textarea::placeholder {
 
 .content{
     padding: 1rem 0rem;
+}
+
+.card-img {
+    display: block;
+    width: 100%;
+    border: 1rem;
+    height: 300px;
+    object-fit: contain;
+}
+
+/* Pop Up Styles */
+
+.pop-up {
+    display: flex;
+    flex-direction: column;
+    z-index: 10;
+    background-color: #314d4a;
+    width: 30%;
+    color: #ffffff;
+    visibility: hidden;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+}
+
+.pop-up.active {
+    visibility: visible;
+}
+
+.pop-up-header {
+    display: flex;
+    justify-content: space-between;
+    margin: 0.5rem;
+    padding: 0.5rem;
+    background-color: #5c5e46;
+}
+
+.confirm-delete, .confirm-discard {
+    background-color: #732525;
+    margin: 0.5rem auto;
+}
+
+.pop-up-content {
+    margin: 1rem auto;
 }
