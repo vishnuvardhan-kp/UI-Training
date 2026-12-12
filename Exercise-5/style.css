@@ -10,6 +10,16 @@ body {
     overflow-x: hidden;
 }
 
+/* Empty Container Style */
+.empty-msg {
+    position: fixed;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    text-align: center;
+    color: #80816c;
+}
+
 header {
     display: flex;
     justify-content: space-between;
@@ -104,6 +114,14 @@ textarea {
     outline: none;
 }
 
+textarea {
+    flex:1;
+    resize: none;
+    overflow-y: auto;
+    text-align: justify;
+    scrollbar-width:none;
+}
+
 input::placeholder,
 textarea::placeholder {
     background: transparent;
@@ -168,16 +186,17 @@ textarea::placeholder {
     background-color: #ffe38d;
     padding: 1rem;
     overflow: hidden;
+    cursor: pointer;
 }
 
 .card img {
     width: 100%;
-    height: 100px;
+    height: 7rem;
     object-fit: cover;
 }
 
 .day {
-    padding: 0.7rem 0;
+    padding: 0.4rem 0;
 }
 
 .content {
@@ -185,6 +204,19 @@ textarea::placeholder {
     padding: 0.5rem 0;
     overflow: hidden;
     text-align: justify;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    padding: 1rem 0rem;
+}
+
+.has-img {
+    -webkit-line-clamp: 4;
+}
+
+.no-img {
+    -webkit-line-clamp: 10;
+
 }
 
 /* Details Page Styles */
@@ -227,10 +259,6 @@ textarea::placeholder {
 
 .card-content {
     margin: 2rem 3rem;
-}
-
-.content{
-    padding: 1rem 0rem;
 }
 
 .card-img {

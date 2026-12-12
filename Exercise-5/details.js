@@ -44,10 +44,12 @@ $(document).ready(function() {
     // Delete the card
     $(".delete-btn").on("click" ,() => {
         displayPopUp("Are you sure want to delete this art?", "delete");
-        $(".confirm-delete").on("click", () => {
-            filterCards();
-            resetValues();
-        })
+    })
+    
+    // Confirmation delete button
+    $(".pop-up").on("click", ".confirm-delete", () => {
+        filterCards();
+        resetValues();
     })
 
     // Display Colors in Note panel
@@ -65,8 +67,8 @@ $(document).ready(function() {
     }
 
     // Edit the card
-    $(".edit-btn").on("click", (e) => {
-        e.preventDefault();
+    $(".edit-btn").on("click", () => {
+
         $(".overlay, .note-panel").addClass("active");
         const card = JSON.parse(localStorage.getItem("selectedcard"));
         $("#title").val(`${card.title}`);
@@ -79,9 +81,12 @@ $(document).ready(function() {
 
     // Adding the card after editing
     $(".edit-add-btn").on("click", () => {
+
         filterCards();
+
         const card = JSON.parse(localStorage.getItem("selectedcard"));
         const notes = JSON.parse(localStorage.getItem("notes"));
+
         const note = {
             id: card.id,
             title: $("#title").val().trim(),
@@ -90,6 +95,7 @@ $(document).ready(function() {
             content: $("#content").val().trim(),
             color: $(".color.selected").data("color")
         }
+
         notes.unshift(note);
         localStorage.setItem("notes",JSON.stringify(notes));
         resetValues();

@@ -8,8 +8,10 @@ $(document).ready( function(){
     if(lastColor) {
         $(`.color[data-color="${lastColor}"]`).addClass('selected');
     }
+
     // Create and add notes
     $(".new-btn").on("click", () => {
+        clearfields();
         $(".overlay, .note-panel").addClass("active");
         setInitalValues();
     })
@@ -19,12 +21,14 @@ $(document).ready( function(){
         const notes = JSON.parse(localStorage.getItem("notes"));
         if(notes) {
             displayPopUp("Are you sure want to delete all arts?");
-            $(".pop-up").on("click", ".confirm-delete", () => {
-                $(".overlay, .pop-up").removeClass("active");
-                localStorage.removeItem("notes");
-                displayCard();
-            })
         }
+    })
+
+    // Confirmation button
+    $(".pop-up").on("click", ".confirm-delete", () => {
+        $(".overlay, .pop-up").removeClass("active");
+        localStorage.removeItem("notes");
+        displayCard();
     })
 
     // Select Color in Note panel
@@ -59,6 +63,7 @@ $(document).ready( function(){
         console.log("Data saved Successfully");
         clearfields();
         displayCard();
+        $(".overlay, .note-panel").removeClass("active");
     })
 
     // Clear input Field
@@ -73,15 +78,29 @@ $(document).ready( function(){
         const container = $(".card-container");
         container.empty();
         let notes = JSON.parse(localStorage.getItem("notes")) || [];
+
+        // Empty container message
+        if(notes.length == 0) {
+            container.html(`
+                <div class="empty-msg">
+                    <img src="./assets/empty-state.png" alt="Empty container"/>
+                    <p>Notes you add appear here</p>
+                </div>
+            `)
+            return;
+        }
+
         const fragment = document.createDocumentFragment();
         notes.forEach(note => {
             const image = note.url ? `<img src="${note.url} "/>` : "";
+            const contentClass = note.url ? "content has-img" : "content no-img";
+            
             const card = $(`
                 <div class="card" data-id="${note.id}"> 
                     <h3>${note.title}</h3>
                     <p class="day">${note.date}</p>
                     ${image}
-                    <p class="content">${note.content}</p>
+                    <p class="${contentClass}">${note.content}</p>
                 </div>
             `);
             fragment.append(card[0]);

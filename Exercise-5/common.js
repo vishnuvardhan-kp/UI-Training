@@ -32,6 +32,10 @@ export function displayColors() {
 
 // Close note panel and pop up
 $(document).on("click", ".close-btn, .overlay", function() {
+    // Check whether popUp is already open, and disable the note-panel functionalities
+    if($(".pop-up").hasClass("active")) {
+        return;
+    }
     if(hasChanged()) {
         displayPopUp("Are you sure want to discard changes?", "discard");
         return;
@@ -73,7 +77,7 @@ export function hasChanged() {
         title : $("#title").val().trim(),
         url : $("#url").val().trim(),
         content: $("#content").val().trim(),
-        color: $(".color.selected").data("color")
+        color: $(".color.selected").data("color") || ""
     }
     return (curVal.title !== initialVal.title) || (curVal.url !== initialVal.url) || 
            (curVal.content !== initialVal.content) || (curVal.color !== initialVal.color);
@@ -82,9 +86,15 @@ export function hasChanged() {
 // Close the PopUp using close menu
 $(document).on("click", ".popup-close-btn", () => {
     $(".pop-up").removeClass("active");
+
+    if(!$(".note-panel").hasClass("active")) {
+        $(".overlay").removeClass("active");
+    }
 })
 
 // Close PopUp using discard manu
 $(document).on("click", ".confirm-discard", () => {
+    $("#title, #url, #content").val("");
+    $(".color.selected").removeClass("selected");
     $(".pop-up, .overlay, .note-panel").removeClass("active");
 })
