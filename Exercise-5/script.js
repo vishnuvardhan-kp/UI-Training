@@ -73,7 +73,7 @@ $(document).ready( function(){
         $("#content").val("");
     }
 
-    // Display card elements
+    // Display the Cards
     function displayCard() {
         const container = $(".card-container");
         container.empty();

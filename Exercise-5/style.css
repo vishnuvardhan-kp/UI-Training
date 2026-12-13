@@ -1,3 +1,4 @@
+/* Global Styles */
 * {
     padding: 0;
     margin: 0;
@@ -20,10 +21,16 @@ body {
     color: #80816c;
 }
 
+/* Header Styles */
 header {
     display: flex;
     justify-content: space-between;
+    align-items: center;
     margin: 1rem 2rem;
+}
+
+h1 {
+    font-size: clamp(1rem,5vw,2rem);
 }
 
 .btns-container {
@@ -37,6 +44,7 @@ header {
     padding: 0.3rem 1.5rem;
     border: none;
     cursor: pointer;
+    font-size: clamp(0.5rem,3vw,0.9rem);
 }
 
 .delete-btn {
@@ -47,6 +55,30 @@ header {
     background-color: #66aeaa;
 }
 
+/* Header Tab View Styles */
+@media (max-width:768px) {
+    .btns-container {
+        gap: 1rem;
+    }
+}
+
+/* Header Mobile View Styles */
+@media (max-width:426px) {
+    header {
+        margin: 1rem;
+    }
+
+    .btns-container {
+        gap: 0.5rem;
+    }
+
+    .btn {
+        padding: 0.3rem 1rem;
+        font-size: 0.5rem;
+    }
+}
+
+/* Overlay Styles */
 .overlay {
     inset: 0;
     position: fixed;
@@ -60,6 +92,7 @@ header {
     visibility: visible;
 }
 
+/* Note-panel Styles */
 .note-panel {
     display: flex;
     flex-direction: column;
@@ -77,7 +110,6 @@ header {
 
 .note-panel.active {
     transform: translateX(0);
-
 }
 
 .art-title {
@@ -103,6 +135,7 @@ form {
     gap: 1rem;
     margin: 0 2rem;
     flex: 1;
+    font-size: clamp(0.5rem,4vw,1.5rem);
 }
 
 input,
@@ -170,6 +203,26 @@ textarea::placeholder {
     background-color: #732525;
 }
 
+/* Note panel Tab view styles */
+@media (max-width: 768px) {
+    .note-panel {
+        width: 60%;
+    }
+    form {
+        margin: 0 1.5rem;
+    }
+}
+
+/* Note panel Mobile view styles */
+@media (max-width: 426px) {
+    .form-footer {
+        flex-direction: column;
+        gap: 1rem;
+        align-items:  flex-start;
+    }
+}
+
+/* Card Styles */
 .card-container {
     display: flex;
     flex-wrap: wrap;
@@ -219,8 +272,31 @@ textarea::placeholder {
 
 }
 
-/* Details Page Styles */
+/* Card Tab view Styles */
+@media (max-width: 768px) {
+    .card-container {
+        margin: 2rem;
+        justify-content: center;
+    }
 
+    .card {
+        width: 45%;
+    }
+}
+
+/* Card Mobile view Styles */
+@media (max-width: 426px) {
+    .card-container {
+        margin: 2rem 1rem;
+        justify-content: center;
+    }
+
+    .card {
+        width: 80%;
+    }
+}
+
+/* Details Page Styles */
 .header-content {
     display: flex;
     gap: 1rem;
@@ -248,7 +324,7 @@ textarea::placeholder {
     display: flex;
     flex-direction: column;
     margin: 3rem auto;
-    max-width: 650px;
+    max-width: 700px;
     width: 100%;
 }
 
@@ -269,20 +345,34 @@ textarea::placeholder {
     object-fit: contain;
 }
 
-/* Pop Up Styles */
+/* Details Page Tab view Styles */
+@media (max-width: 768px) {
+    .container {
+        margin: auto 2rem;
+    }
+}
 
+/* Details Page Mobile view Styles */
+@media (max-width: 426px) {
+    .card-img {
+        height: auto;
+    }
+}
+
+/* Pop Up Styles */
 .pop-up {
     display: flex;
     flex-direction: column;
     z-index: 10;
     background-color: #314d4a;
-    width: 30%;
+    width: 35%;
     color: #ffffff;
     visibility: hidden;
     position: fixed;
     top: 50%;
     left: 50%;
     transform: translate(-50%,-50%);
+    font-size: clamp(0.5rem,4vw,1rem);
 }
 
 .pop-up.active {
@@ -304,4 +394,18 @@ textarea::placeholder {
 
 .pop-up-content {
     margin: 1rem auto;
+}
+
+/* Pop Up Tab View Styles */
+@media (max-width: 768px) {
+    .pop-up {
+        width: 60%;
+    }
+}
+
+/* Pop Up Mobile View Styles */
+@media (max-width: 426px) {
+    .pop-up {
+        width: 80%;
+    }
 }
