@@ -1,4 +1,4 @@
-import {getDate, displayColors, displayPopUp, setInitalValues} from './common.js';
+import {getDate, displayColors, displayPopUp} from './common.js';
 
 $(document).ready(function() {
 
@@ -80,8 +80,10 @@ $(document).ready(function() {
     })
 
     // Adding the card after editing
-    $(".edit-add-btn").on("click", () => {
+    $("#note-form").on("submit", function(e) {
 
+        e.preventDefault();
+        console.log("Edit form submitted");
         filterCards();
 
         const card = JSON.parse(localStorage.getItem("selectedcard"));

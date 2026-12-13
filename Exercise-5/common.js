@@ -51,7 +51,7 @@ export function displayPopUp(message, type) {
     popUp.html(`
         <div class="pop-up-header">
             <p>${isDiscard ? "CONFIRM DISCARD" : "CONFIRM DELETE"}</p>
-            <button type="button" class="popup-close-btn">X</button>
+            <button type="button" class="popup-close-btn" aria-label="Close Confirmation PopUp">X</button>
         </div>
         <p class="pop-up-content">${message}</p>
         <button type="button" class="btn ${isDiscard ? "confirm-discard" : "confirm-delete"}">
@@ -62,7 +62,7 @@ export function displayPopUp(message, type) {
 }
 
 let initialVal = {};
-export function setInitalValues() {
+export function setInitialValues() {
     initialVal = {
         title : $("#title").val().trim(),
         url : $("#url").val().trim(),

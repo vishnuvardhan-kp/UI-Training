@@ -114,6 +114,7 @@ h1 {
 
 /* Note-panel Styles */
 .note-panel {
+    visibility: hidden;
     display: flex;
     flex-direction: column;
     position: fixed;
@@ -129,6 +130,7 @@ h1 {
 }
 
 .note-panel.active {
+    visibility: visible;
     transform: translateX(0);
 }
 
@@ -273,6 +275,7 @@ textarea::placeholder {
 .content {
     flex: 1;
     overflow: hidden;
+    overflow-wrap: anywhere;
     text-align: justify;
     display: -webkit-box;
     -webkit-box-orient: vertical;
@@ -286,6 +289,11 @@ textarea::placeholder {
 .no-img {
     -webkit-line-clamp: 10;
 
+}
+
+.card h3,
+.card-title h2 {
+    overflow-wrap: anywhere;
 }
 
 /* Card Tab view Styles */

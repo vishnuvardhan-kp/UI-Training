@@ -1,25 +1,27 @@
-import {getDate, displayColors, displayPopUp, hasChanged, setInitalValues} from "./common.js"
+import {getDate, displayColors, displayPopUp, setInitialValues} from "./common.js"
 
 $(document).ready( function(){
     let cardCount = 10;
     displayColors();
-    displayCard(cardCount);
-    let lastColor = JSON.parse(localStorage.getItem("lastselectedcolor"));
-    if(lastColor) {
-        $(`.color[data-color="${lastColor}"]`).addClass('selected');
-    }
+    displayCard();
 
+    
     // Create and add notes
     $(".new-btn").on("click", () => {
         clearfields();
+        $(".color.selected").removeClass("selected");
+        let lastColor = JSON.parse(localStorage.getItem("lastselectedcolor"));
+        if(lastColor) {
+            $(`.color[data-color="${lastColor}"]`).addClass('selected');
+        }
         $(".overlay, .note-panel").addClass("active");
-        setInitalValues();
+        setInitialValues();
     })
     
     // Delete the cards
     $(".delete-btn").on("click", () => {
         const notes = JSON.parse(localStorage.getItem("notes"));
-        if(notes) {
+        if(notes.length > 0) {
             displayPopUp("Are you sure want to delete all arts?");
         }
     })
@@ -28,6 +30,7 @@ $(document).ready( function(){
     $(".pop-up").on("click", ".confirm-delete", () => {
         $(".overlay, .pop-up").removeClass("active");
         localStorage.removeItem("notes");
+        cardCount = 10;
         displayCard();
     })
 
@@ -53,6 +56,11 @@ $(document).ready( function(){
             color: $(".color.selected").data("color")
         }
 
+        if(!note.title || !note.content) {
+            alert("Title and Content cannot be empty");
+            return;
+        }
+
         if(!note.color) {
             alert("Please Select color");
             return;
@@ -74,11 +82,11 @@ $(document).ready( function(){
     }
 
     // Display the Cards
-    function displayCard(count) {
+    function displayCard() {
         const container = $(".card-container");
         container.empty();
         let notes = JSON.parse(localStorage.getItem("notes")) || [];
-        let visibleNotes = notes.slice(0,count);
+        let visibleNotes = notes.slice(0,cardCount);
 
         if(cardCount >= notes.length) {
             $(".load-button").hide();
@@ -118,7 +126,7 @@ $(document).ready( function(){
     // Load More cards
     $(".load-btn").on("click", () => {
         cardCount += 10;
-        displayCard(cardCount);
+        displayCard();
     })
 
     // Open the card details
