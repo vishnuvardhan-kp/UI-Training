@@ -1,9 +1,9 @@
 import {getDate, displayColors, displayPopUp, hasChanged, setInitalValues} from "./common.js"
 
 $(document).ready( function(){
-
+    let cardCount = 10;
     displayColors();
-    displayCard();
+    displayCard(cardCount);
     let lastColor = JSON.parse(localStorage.getItem("lastselectedcolor"));
     if(lastColor) {
         $(`.color[data-color="${lastColor}"]`).addClass('selected');
@@ -74,10 +74,17 @@ $(document).ready( function(){
     }
 
     // Display the Cards
-    function displayCard() {
+    function displayCard(count) {
         const container = $(".card-container");
         container.empty();
         let notes = JSON.parse(localStorage.getItem("notes")) || [];
+        let visibleNotes = notes.slice(0,count);
+
+        if(cardCount >= notes.length) {
+            $(".load-button").hide();
+        } else {
+            $(".load-button").show();
+        }
 
         // Empty container message
         if(notes.length == 0) {
@@ -91,7 +98,7 @@ $(document).ready( function(){
         }
 
         const fragment = document.createDocumentFragment();
-        notes.forEach(note => {
+        visibleNotes.forEach(note => {
             const image = note.url ? `<img src="${note.url} "/>` : "";
             const contentClass = note.url ? "content has-img" : "content no-img";
             
@@ -107,6 +114,12 @@ $(document).ready( function(){
         });
         container.append(fragment);
     }
+
+    // Load More cards
+    $(".load-btn").on("click", () => {
+        cardCount += 10;
+        displayCard(cardCount);
+    })
 
     // Open the card details
     $(".card-container").on("click",".card",  function() {
