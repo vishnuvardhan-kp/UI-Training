@@ -6,6 +6,8 @@ $(document).ready(function() {
     displayContent();
     // Navigate to previous page
     $(".back-btn").on("click", resetValues);
+    $(".delete-btn").css("visibility","visible");
+
     
     function resetValues() {
         localStorage.removeItem("selectedcard");
