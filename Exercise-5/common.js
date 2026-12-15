@@ -20,8 +20,9 @@ export function displayColors() {
     
     const fragment = document.createDocumentFragment();
     colors.forEach(color => {
-        const element = $("<div>")
+        const element = $("<button>")
             .addClass("color")
+            .attr("type","button")
             .attr("data-color", color)
             .css("background-color", color);
         fragment.append(element[0]);

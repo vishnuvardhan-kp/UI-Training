@@ -58,6 +58,7 @@ h1 {
 
 .delete-btn {
     background-color: #ff7044;
+    visibility: hidden;
 }
 
 .new-btn {
@@ -169,7 +170,7 @@ textarea {
     outline: none;
 }
 
-textarea {
+textarea {  
     flex:1;
     resize: none;
     overflow-y: auto;
@@ -223,6 +224,10 @@ textarea::placeholder {
     padding: 0.4rem 1.5rem;
     border: none;
     background-color: #732525;
+}
+
+button {
+    border: none;
 }
 
 /* Note panel Tab view styles */

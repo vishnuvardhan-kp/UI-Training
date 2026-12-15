@@ -96,6 +96,7 @@ $(document).ready( function(){
 
         // Empty container message
         if(notes.length == 0) {
+            $(".delete-btn").css("visibility","hidden");
             container.html(`
                 <div class="empty-msg">
                     <img src="./assets/empty-state.png" alt="Empty container"/>
@@ -103,6 +104,8 @@ $(document).ready( function(){
                 </div>
             `)
             return;
+        } else {
+            $(".delete-btn").css("visibility","visible");
         }
 
         const fragment = document.createDocumentFragment();
