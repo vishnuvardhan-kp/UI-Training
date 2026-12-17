@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pocket Notes</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Start of header Section -->
+    <header>
+        <h1>Creative Favourites</h1>
+            <div class="btns-container">
+                <button type="button" class="btn delete-btn">DELETE ALL</button>
+                <button type="button" class="btn new-btn">NEW</button>
+            </div>
+    </header>
+    <!-- Start of header Section -->
+
+    <main class="wrapper">
+
+        <!-- Start of Card Container -->
+        <section class="card-container">
+            
+        </section>
+        <!-- End of Card Container -->
+        
+        <div class="load-button" style="display: none;">
+            <button type="button" class="btn load-btn">LOAD MORE</button>
+        </div>
+
+        <div class="overlay"> </div>
+        <section class="pop-up"></section>
+
+
+        <!-- Start of Note Panel Section -->
+        <section class="note-panel">
+            <div class="art-title">
+                <div class="title-content">NEW ART</div>
+                <button type="button" class="close-btn" aria-label="Close Note Panel">X</button>
+            </div>
+            <form id="note-form">
+                <input type="text" id="title" placeholder="Article Title" aria-label="Article Title" required/>
+
+                <input type="url" id="url" placeholder="Add Image URL" aria-label="Image URL"/>
+
+                <textarea id="content" placeholder="Add Content Here" aria-label="Article Content"></textarea>
+
+                <section class="form-footer">
+                    <div class="color-container"> </div>
+                    <button class="btn add-btn" type="submit"> ADD </button>
+                </section>
+            </form>
+        </section>
+        <!-- End of Note panel Section -->
+
+    </main>
+    
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+</html>
